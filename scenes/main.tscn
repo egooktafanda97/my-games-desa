@@ -1,0 +1,1347 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/terrain.gd" id="terrain_script"]
+[ext_resource type="Material" path="res://materials/terrain.tres" id="terrain_mat"]
+[ext_resource type="PackedScene" path="res://scenes/props/house.tscn" id="house"]
+[ext_resource type="PackedScene" path="res://scenes/props/fence_segment.tscn" id="fence"]
+[ext_resource type="PackedScene" path="res://scenes/props/pine.tscn" id="pine"]
+[ext_resource type="PackedScene" path="res://scenes/props/broadleaf.tscn" id="broadleaf"]
+[ext_resource type="PackedScene" path="res://scenes/props/barrel.tscn" id="barrel"]
+[ext_resource type="PackedScene" path="res://scenes/props/bucket.tscn" id="bucket"]
+[ext_resource type="PackedScene" path="res://scenes/props/crate.tscn" id="crate"]
+[ext_resource type="Script" path="res://scripts/orbit_camera.gd" id="camera_script"]
+[ext_resource type="Script" path="res://scripts/object_mover.gd" id="mover_script"]
+[ext_resource type="Script" path="res://scripts/hud.gd" id="hud_script"]
+[ext_resource type="Script" path="res://scripts/graphics_quality.gd" id="quality_script"]
+[ext_resource type="Texture2D" path="res://assets/hdri/kloppenheim_06_puresky_1k.hdr" id="hdri"]
+[ext_resource type="Script" path="res://scripts/water_body.gd" id="water_script"]
+[ext_resource type="Material" path="res://materials/water.tres" id="water_mat"]
+[ext_resource type="Script" path="res://scripts/vegetation_scatter.gd" id="veg_script"]
+[ext_resource type="Material" path="res://materials/grass.tres" id="grass_mat"]
+[ext_resource type="Material" path="res://materials/reeds.tres" id="reed_mat"]
+[ext_resource type="Material" path="res://materials/pbr/bush_leaves.tres" id="bush_mat"]
+[ext_resource type="Material" path="res://materials/lily_pad.tres" id="lily_mat"]
+[ext_resource type="Material" path="res://materials/pbr/stone.tres" id="stone_mat"]
+[ext_resource type="Material" path="res://materials/pbr/pine_needles_bark.tres" id="log_mat"]
+[ext_resource type="Material" path="res://materials/pbr/soil.tres" id="soil_mat"]
+[ext_resource type="Material" path="res://materials/pbr/timber.tres" id="timber_mat"]
+[ext_resource type="Script" path="res://scripts/garden_plot.gd" id="garden_script"]
+[ext_resource type="PackedScene" path="res://scenes/props/player.tscn" id="player"]
+[ext_resource type="Script" path="res://scripts/follow_camera.gd" id="follow_camera_script"]
+[ext_resource type="Script" path="res://scripts/game_mode.gd" id="game_mode_script"]
+[ext_resource type="Script" path="res://scripts/animal_spawner.gd" id="animal_spawner_script"]
+[ext_resource type="PackedScene" path="res://scenes/props/deer.tscn" id="deer"]
+[ext_resource type="PackedScene" path="res://scenes/props/stag.tscn" id="stag"]
+[ext_resource type="PackedScene" path="res://scenes/props/fox.tscn" id="fox"]
+[ext_resource type="PackedScene" path="res://scenes/props/wolf.tscn" id="wolf"]
+[ext_resource type="Script" path="res://scripts/forest_scatter.gd" id="forest_script"]
+[ext_resource type="Material" path="res://materials/pbr/pine_needles.tres" id="pine_foliage"]
+[ext_resource type="Material" path="res://materials/pbr/broadleaf_leaves.tres" id="broadleaf_foliage"]
+[ext_resource type="Material" path="res://materials/pbr/broadleaf_leaves_bark.tres" id="broadleaf_bark"]
+[ext_resource type="PackedScene" path="res://scenes/props/bridge.tscn" id="bridge"]
+[ext_resource type="Shader" path="res://shaders/vignette.gdshader" id="vignette_shader"]
+
+[sub_resource type="PanoramaSkyMaterial" id="sky_mat"]
+panorama = ExtResource("hdri")
+filter = true
+energy_multiplier = 1.0
+
+[sub_resource type="Sky" id="sky"]
+sky_material = SubResource("sky_mat")
+radiance_size = 4
+
+[sub_resource type="Environment" id="env"]
+background_mode = 2
+sky = SubResource("sky")
+ambient_light_source = 3
+ambient_light_sky_contribution = 1.0
+ambient_light_energy = 1.15
+reflected_light_source = 2
+tonemap_mode = 3
+tonemap_exposure = 1.1
+tonemap_white = 6.0
+ssao_enabled = true
+ssao_radius = 0.9
+ssao_intensity = 1.8
+ssao_power = 1.4
+ssao_detail = 0.5
+ssao_horizon = 0.06
+ssao_sharpness = 0.98
+ssao_light_affect = 0.15
+glow_enabled = true
+glow_intensity = 0.15
+glow_bloom = 0.0
+glow_hdr_threshold = 1.5
+ssr_enabled = true
+ssr_max_steps = 96
+ssr_fade_in = 0.1
+ssr_fade_out = 1.5
+ssr_depth_tolerance = 0.3
+fog_enabled = true
+fog_light_color = Color(0.78, 0.76, 0.74, 1)
+fog_light_energy = 1.0
+fog_sun_scatter = 0.15
+fog_density = 0.0008
+fog_aerial_perspective = 0.4
+fog_sky_affect = 0.1
+adjustment_enabled = true
+adjustment_contrast = 1.06
+adjustment_saturation = 1.06
+
+[sub_resource type="StyleBoxFlat" id="hud_panel"]
+content_margin_left = 22.0
+content_margin_top = 10.0
+content_margin_right = 22.0
+content_margin_bottom = 10.0
+bg_color = Color(0.08, 0.07, 0.06, 0.78)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.85, 0.75, 0.55, 0.45)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="CameraAttributesPractical" id="camera_attributes"]
+dof_blur_far_enabled = true
+dof_blur_far_distance = 60.0
+dof_blur_far_transition = 50.0
+dof_blur_amount = 0.03
+
+[sub_resource type="ShaderMaterial" id="vignette_mat"]
+shader = ExtResource("vignette_shader")
+
+[sub_resource type="BoxShape3D" id="garden_shape"]
+size = Vector3(4.6, 0.8, 7.8)
+
+[node name="Main" type="Node3D"]
+
+[node name="GraphicsQuality" type="Node" parent="." node_paths=PackedStringArray("label")]
+script = ExtResource("quality_script")
+label = NodePath("../HUD/Panel/VBox/Quality")
+
+[node name="Environment" type="WorldEnvironment" parent="."]
+environment = SubResource("env")
+
+[node name="Lighting" type="Node3D" parent="."]
+
+[node name="Sun" type="DirectionalLight3D" parent="Lighting"]
+rotation = Vector3(-0.4887, 2.4668, 0)
+light_color = Color(1, 0.894, 0.71, 1)
+light_energy = 1.8
+light_angular_distance = 1.0
+shadow_enabled = true
+shadow_bias = 0.04
+shadow_normal_bias = 1.0
+shadow_blur = 1.6
+directional_shadow_mode = 2
+directional_shadow_split_1 = 0.06
+directional_shadow_split_2 = 0.18
+directional_shadow_split_3 = 0.45
+directional_shadow_blend_splits = true
+directional_shadow_fade_start = 0.85
+directional_shadow_max_distance = 160.0
+
+[node name="Terrain" type="StaticBody3D" parent="." groups=["terrain"]]
+collision_layer = 1
+collision_mask = 0
+script = ExtResource("terrain_script")
+material = ExtResource("terrain_mat")
+
+[node name="Water" type="Node3D" parent="."]
+
+[node name="River" type="Node3D" parent="Water"]
+script = ExtResource("water_script")
+material = ExtResource("water_mat")
+
+[node name="Lake" type="Node3D" parent="Water"]
+script = ExtResource("water_script")
+kind = 1
+material = ExtResource("water_mat")
+
+[node name="Bridge" parent="Water" groups=["bridge"] instance=ExtResource("bridge")]
+position = Vector3(-8, -0.35, -22)
+
+[node name="Vegetation" type="Node3D" parent="."]
+script = ExtResource("veg_script")
+grass_material = ExtResource("grass_mat")
+reed_material = ExtResource("reed_mat")
+bush_material = ExtResource("bush_mat")
+rock_material = ExtResource("stone_mat")
+lily_material = ExtResource("lily_mat")
+log_material = ExtResource("log_mat")
+
+[node name="Forest" type="Node3D" parent="."]
+script = ExtResource("forest_script")
+pine_bark = ExtResource("log_mat")
+pine_foliage = ExtResource("pine_foliage")
+broadleaf_bark = ExtResource("broadleaf_bark")
+broadleaf_foliage = ExtResource("broadleaf_foliage")
+bush_material = ExtResource("bush_mat")
+
+[node name="MovableProps" type="Node3D" parent="."]
+
+[node name="House" parent="MovableProps" instance=ExtResource("house")]
+
+[node name="Props" type="Node3D" parent="MovableProps"]
+
+[node name="Barrel1" parent="MovableProps/Props" instance=ExtResource("barrel")]
+position = Vector3(2.9, 0, 3.9)
+
+[node name="Barrel2" parent="MovableProps/Props" instance=ExtResource("barrel")]
+transform = Transform3D(0.766, 0, 0.643, 0, 1, 0, -0.643, 0, 0.766, 3.75, 0, 3.55)
+
+[node name="Bucket" parent="MovableProps/Props" instance=ExtResource("bucket")]
+position = Vector3(1.1, 0, 3.6)
+
+[node name="Crate1" parent="MovableProps/Props" instance=ExtResource("crate")]
+transform = Transform3D(0.94, 0, -0.342, 0, 1, 0, 0.342, 0, 0.94, 5.4, 0, 3.3)
+
+[node name="Crate2" parent="MovableProps/Props" instance=ExtResource("crate")]
+transform = Transform3D(0.174, 0, 0.985, 0, 1, 0, -0.985, 0, 0.174, 5.6, 0, -2.6)
+
+[node name="Garden" type="Node3D" parent="MovableProps" groups=["movable"]]
+position = Vector3(-7, 0, 0)
+script = ExtResource("garden_script")
+size = Vector2(3.8, 7.0)
+rows = 4
+soil_material = ExtResource("soil_mat")
+crop_material = ExtResource("bush_mat")
+fence_material = ExtResource("timber_mat")
+
+[node name="Model" type="Node3D" parent="MovableProps/Garden"]
+
+[node name="Body" type="StaticBody3D" parent="MovableProps/Garden"]
+collision_layer = 2
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="MovableProps/Garden/Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0)
+shape = SubResource("garden_shape")
+
+[node name="Fences" type="Node3D" parent="MovableProps"]
+
+[node name="Fence01" parent="MovableProps/Fences" instance=ExtResource("fence")]
+position = Vector3(-8, 0, -8)
+
+[node name="Fence02" parent="MovableProps/Fences" instance=ExtResource("fence")]
+position = Vector3(-8, 0, 8)
+
+[node name="Fence03" parent="MovableProps/Fences" instance=ExtResource("fence")]
+position = Vector3(-4, 0, -8)
+
+[node name="Fence04" parent="MovableProps/Fences" instance=ExtResource("fence")]
+position = Vector3(-4, 0, 8)
+
+[node name="Fence05" parent="MovableProps/Fences" instance=ExtResource("fence")]
+position = Vector3(0, 0, -8)
+
+[node name="Fence06" parent="MovableProps/Fences" instance=ExtResource("fence")]
+position = Vector3(4, 0, -8)
+
+[node name="Fence07" parent="MovableProps/Fences" instance=ExtResource("fence")]
+position = Vector3(4, 0, 8)
+
+[node name="Fence08" parent="MovableProps/Fences" instance=ExtResource("fence")]
+position = Vector3(8, 0, -8)
+
+[node name="Fence09" parent="MovableProps/Fences" instance=ExtResource("fence")]
+position = Vector3(8, 0, 8)
+
+[node name="Fence10" parent="MovableProps/Fences" instance=ExtResource("fence")]
+position = Vector3(-10, 0, -6)
+rotation = Vector3(0, 1.5708, 0)
+
+[node name="Fence11" parent="MovableProps/Fences" instance=ExtResource("fence")]
+position = Vector3(10, 0, -6)
+rotation = Vector3(0, 1.5708, 0)
+
+[node name="Fence12" parent="MovableProps/Fences" instance=ExtResource("fence")]
+position = Vector3(-10, 0, -2)
+rotation = Vector3(0, 1.5708, 0)
+
+[node name="Fence13" parent="MovableProps/Fences" instance=ExtResource("fence")]
+position = Vector3(10, 0, -2)
+rotation = Vector3(0, 1.5708, 0)
+
+[node name="Fence14" parent="MovableProps/Fences" instance=ExtResource("fence")]
+position = Vector3(-10, 0, 2)
+rotation = Vector3(0, 1.5708, 0)
+
+[node name="Fence15" parent="MovableProps/Fences" instance=ExtResource("fence")]
+position = Vector3(10, 0, 2)
+rotation = Vector3(0, 1.5708, 0)
+
+[node name="Fence16" parent="MovableProps/Fences" instance=ExtResource("fence")]
+position = Vector3(-10, 0, 6)
+rotation = Vector3(0, 1.5708, 0)
+
+[node name="Fence17" parent="MovableProps/Fences" instance=ExtResource("fence")]
+position = Vector3(10, 0, 6)
+rotation = Vector3(0, 1.5708, 0)
+
+[node name="Trees" type="Node3D" parent="MovableProps"]
+
+[node name="Pine011" parent="MovableProps/Trees" instance=ExtResource("pine")]
+transform = Transform3D(-0.5381, 0, 0.9085, 0, 1.0559, 0, -0.9085, 0, -0.5381, -34.10, 0, -39.26)
+seed_value = 10
+
+[node name="Pine019" parent="MovableProps/Trees" instance=ExtResource("pine")]
+transform = Transform3D(-1.0028, 0, 0.2783, 0, 1.0407, 0, -0.2783, 0, -1.0028, 18.99, 0, -54.81)
+seed_value = 18
+
+[node name="Pine021" parent="MovableProps/Trees" instance=ExtResource("pine")]
+transform = Transform3D(-1.0014, 0, 0.2913, 0, 1.0430, 0, -0.2913, 0, -1.0014, 13.02, 0, -53.30)
+seed_value = 20
+
+[node name="Pine022" parent="MovableProps/Trees" instance=ExtResource("pine")]
+transform = Transform3D(-0.8895, 0, -0.5113, 0, 1.0260, 0, 0.5113, 0, -0.8895, 11.10, 0, -45.76)
+seed_value = 21
+
+[node name="Pine024" parent="MovableProps/Trees" instance=ExtResource("pine")]
+transform = Transform3D(-0.4481, 0, 0.8355, 0, 0.9481, 0, -0.8355, 0, -0.4481, 5.91, 0, -43.24)
+seed_value = 23
+
+[node name="Pine026" parent="MovableProps/Trees" instance=ExtResource("pine")]
+transform = Transform3D(0.5956, 0, -0.8492, 0, 1.0373, 0, 0.8492, 0, 0.5956, -2.32, 0, -53.44)
+seed_value = 25
+
+[node name="Pine027" parent="MovableProps/Trees" instance=ExtResource("pine")]
+transform = Transform3D(-0.8629, 0, -0.1898, 0, 0.8835, 0, 0.1898, 0, -0.8629, 10.74, 0, -62.22)
+seed_value = 26
+
+[node name="Pine031" parent="MovableProps/Trees" instance=ExtResource("pine")]
+transform = Transform3D(-0.8073, 0, -0.4224, 0, 0.9111, 0, 0.4224, 0, -0.8073, 6.52, 0, -50.85)
+seed_value = 30
+
+[node name="Pine033" parent="MovableProps/Trees" instance=ExtResource("pine")]
+transform = Transform3D(-0.3906, 0, 0.8559, 0, 0.9408, 0, -0.8559, 0, -0.3906, 1.09, 0, -38.38)
+seed_value = 32
+
+[node name="Broadleaf034" parent="MovableProps/Trees" instance=ExtResource("broadleaf")]
+transform = Transform3D(0.2077, 0, -0.9345, 0, 0.9573, 0, 0.9345, 0, 0.2077, 8.17, 0, -55.42)
+seed_value = 33
+
+[node name="Pine035" parent="MovableProps/Trees" instance=ExtResource("pine")]
+transform = Transform3D(0.7759, 0, -0.6301, 0, 0.9995, 0, 0.6301, 0, 0.7759, 5.78, 0, -62.67)
+seed_value = 34
+
+[node name="Pine036" parent="MovableProps/Trees" instance=ExtResource("pine")]
+transform = Transform3D(0.4235, 0, 0.9322, 0, 1.0239, 0, -0.9322, 0, 0.4235, -61.66, 0, 34.90)
+seed_value = 35
+
+[node name="Broadleaf037" parent="MovableProps/Trees" instance=ExtResource("broadleaf")]
+transform = Transform3D(0.8525, 0, -0.1922, 0, 0.8739, 0, 0.1922, 0, 0.8525, -61.65, 0, 51.40)
+seed_value = 36
+
+[node name="Pine038" parent="MovableProps/Trees" instance=ExtResource("pine")]
+transform = Transform3D(-1.0462, 0, -0.2039, 0, 1.0659, 0, 0.2039, 0, -1.0462, -45.29, 0, 36.86)
+seed_value = 37
+
+[node name="Pine039" parent="MovableProps/Trees" instance=ExtResource("pine")]
+transform = Transform3D(-0.4901, 0, -0.8164, 0, 0.9523, 0, 0.8164, 0, -0.4901, -53.05, 0, 23.30)
+seed_value = 38
+
+[node name="Pine040" parent="MovableProps/Trees" instance=ExtResource("pine")]
+transform = Transform3D(0.3057, 0, -0.9172, 0, 0.9668, 0, 0.9172, 0, 0.3057, -48.42, 0, 23.31)
+seed_value = 39
+
+[node name="Pine041" parent="MovableProps/Trees" instance=ExtResource("pine")]
+transform = Transform3D(0.7890, 0, 0.5038, 0, 0.9362, 0, -0.5038, 0, 0.7890, -57.45, 0, 40.10)
+seed_value = 40
+
+[node name="Pine042" parent="MovableProps/Trees" instance=ExtResource("pine")]
+transform = Transform3D(0.0236, 0, -1.0876, 0, 1.0879, 0, 1.0876, 0, 0.0236, -46.88, 0, 29.07)
+seed_value = 41
+
+[node name="Pine043" parent="MovableProps/Trees" instance=ExtResource("pine")]
+transform = Transform3D(0.7182, 0, 0.6104, 0, 0.9425, 0, -0.6104, 0, 0.7182, -56.17, 0, 30.53)
+seed_value = 42
+
+[node name="Pine044" parent="MovableProps/Trees" instance=ExtResource("pine")]
+transform = Transform3D(0.1135, 0, 0.9762, 0, 0.9828, 0, -0.9762, 0, 0.1135, -39.66, 0, 33.57)
+seed_value = 43
+
+[node name="Pine045" parent="MovableProps/Trees" instance=ExtResource("pine")]
+transform = Transform3D(-0.9891, 0, 0.5029, 0, 1.1096, 0, -0.5029, 0, -0.9891, -62.15, 0, 26.59)
+seed_value = 44
+
+[node name="Pine046" parent="MovableProps/Trees" instance=ExtResource("pine")]
+transform = Transform3D(-1.0241, 0, 0.1714, 0, 1.0383, 0, -0.1714, 0, -1.0241, -52.03, 0, 34.75)
+seed_value = 45
+
+[node name="Pine047" parent="MovableProps/Trees" instance=ExtResource("pine")]
+transform = Transform3D(0.3057, 0, 0.9091, 0, 0.9591, 0, -0.9091, 0, 0.3057, -49.97, 0, 39.03)
+seed_value = 46
+
+[node name="Pine048" parent="MovableProps/Trees" instance=ExtResource("pine")]
+transform = Transform3D(-0.4539, 0, 0.8247, 0, 0.9414, 0, -0.8247, 0, -0.4539, -56.58, 0, 35.22)
+seed_value = 47
+
+[node name="Pine049" parent="MovableProps/Trees" instance=ExtResource("pine")]
+transform = Transform3D(-1.0031, 0, 0.5070, 0, 1.1240, 0, -0.5070, 0, -1.0031, 56.54, 0, 39.13)
+seed_value = 48
+
+[node name="Pine050" parent="MovableProps/Trees" instance=ExtResource("pine")]
+transform = Transform3D(0.1915, 0, 0.8379, 0, 0.8595, 0, -0.8379, 0, 0.1915, 51.35, 0, 40.80)
+seed_value = 49
+
+[node name="Broadleaf051" parent="MovableProps/Trees" instance=ExtResource("broadleaf")]
+transform = Transform3D(-0.4735, 0, -0.8248, 0, 0.9511, 0, 0.8248, 0, -0.4735, 47.99, 0, 31.20)
+seed_value = 50
+
+[node name="Pine052" parent="MovableProps/Trees" instance=ExtResource("pine")]
+transform = Transform3D(-0.9945, 0, 0.3215, 0, 1.0452, 0, -0.3215, 0, -0.9945, 46.15, 0, 51.55)
+seed_value = 51
+
+[node name="Pine053" parent="MovableProps/Trees" instance=ExtResource("pine")]
+transform = Transform3D(-0.7148, 0, 0.7114, 0, 1.0085, 0, -0.7114, 0, -0.7148, 52.12, 0, 35.48)
+seed_value = 52
+
+[node name="Pine054" parent="MovableProps/Trees" instance=ExtResource("pine")]
+transform = Transform3D(0.5059, 0, -0.8952, 0, 1.0283, 0, 0.8952, 0, 0.5059, 55.34, 0, 23.48)
+seed_value = 53
+
+[node name="Pine055" parent="MovableProps/Trees" instance=ExtResource("pine")]
+transform = Transform3D(-0.4707, 0, 0.8755, 0, 0.9940, 0, -0.8755, 0, -0.4707, 46.28, 0, 40.68)
+seed_value = 54
+
+[node name="Broadleaf056" parent="MovableProps/Trees" instance=ExtResource("broadleaf")]
+transform = Transform3D(0.6722, 0, 0.8756, 0, 1.1039, 0, -0.8756, 0, 0.6722, 49.23, 0, 46.38)
+seed_value = 55
+
+[node name="Pine057" parent="MovableProps/Trees" instance=ExtResource("pine")]
+transform = Transform3D(-0.4863, 0, -0.9661, 0, 1.0816, 0, 0.9661, 0, -0.4863, 42.42, 0, 32.25)
+seed_value = 56
+
+[node name="Broadleaf058" parent="MovableProps/Trees" instance=ExtResource("broadleaf")]
+transform = Transform3D(0.0275, 0, 1.1134, 0, 1.1137, 0, -1.1134, 0, 0.0275, 41.66, 0, 47.69)
+seed_value = 57
+
+[node name="Broadleaf059" parent="MovableProps/Trees" instance=ExtResource("broadleaf")]
+transform = Transform3D(-0.6905, 0, 0.6500, 0, 0.9483, 0, -0.6500, 0, -0.6905, 54.52, 0, 45.61)
+seed_value = 58
+
+[node name="Broadleaf060" parent="MovableProps/Trees" instance=ExtResource("broadleaf")]
+transform = Transform3D(-0.7128, 0, 0.5498, 0, 0.9002, 0, -0.5498, 0, -0.7128, 57.78, 0, 31.41)
+seed_value = 59
+
+[node name="Pine061" parent="MovableProps/Trees" instance=ExtResource("pine")]
+transform = Transform3D(-0.0995, 0, 0.9265, 0, 0.9319, 0, -0.9265, 0, -0.0995, 47.64, 0, 36.14)
+seed_value = 60
+
+[node name="Pine062" parent="MovableProps/Trees" instance=ExtResource("pine")]
+transform = Transform3D(-0.0399, 0, -1.0330, 0, 1.0338, 0, 1.0330, 0, -0.0399, 52.94, 0, 54.62)
+seed_value = 61
+
+[node name="Pine063" parent="MovableProps/Trees" instance=ExtResource("pine")]
+transform = Transform3D(0.8723, 0, -0.6891, 0, 1.1116, 0, 0.6891, 0, 0.8723, 66.39, 0, 37.64)
+seed_value = 62
+
+[node name="Broadleaf064" parent="MovableProps/Trees" instance=ExtResource("broadleaf")]
+transform = Transform3D(-1.1435, 0, 0.0049, 0, 1.1435, 0, -0.0049, 0, -1.1435, 39.67, 0, 37.15)
+seed_value = 63
+
+[node name="Pine065" parent="MovableProps/Trees" instance=ExtResource("pine")]
+transform = Transform3D(0.9855, 0, -0.1925, 0, 1.0042, 0, 0.1925, 0, 0.9855, -22.48, 0, -49.94)
+seed_value = 64
+
+[node name="Pine067" parent="MovableProps/Trees" instance=ExtResource("pine")]
+transform = Transform3D(-0.6715, 0, 0.5823, 0, 0.8888, 0, -0.5823, 0, -0.6715, -25.97, 0, -56.66)
+seed_value = 66
+
+[node name="Pine072" parent="MovableProps/Trees" instance=ExtResource("pine")]
+transform = Transform3D(-0.1301, 0, -0.9587, 0, 0.9675, 0, 0.9587, 0, -0.1301, -7.08, 0, -58.43)
+seed_value = 71
+
+[node name="Broadleaf078" parent="MovableProps/Trees" instance=ExtResource("broadleaf")]
+transform = Transform3D(0.1947, 0, -0.9131, 0, 0.9336, 0, 0.9131, 0, 0.1947, 59.56, 0, -22.46)
+seed_value = 77
+
+[node name="Pine085" parent="MovableProps/Trees" instance=ExtResource("pine")]
+transform = Transform3D(-0.7269, 0, 0.5557, 0, 0.9150, 0, -0.5557, 0, -0.7269, 67.38, 0, -35.33)
+seed_value = 84
+
+[node name="Pine087" parent="MovableProps/Trees" instance=ExtResource("pine")]
+transform = Transform3D(-0.3994, 0, 0.8324, 0, 0.9232, 0, -0.8324, 0, -0.3994, -45.78, 0, -42.83)
+seed_value = 86
+
+[node name="Pine088" parent="MovableProps/Trees" instance=ExtResource("pine")]
+transform = Transform3D(0.6907, 0, -0.6952, 0, 0.9800, 0, 0.6952, 0, 0.6907, -42.07, 0, -50.57)
+seed_value = 87
+
+[node name="Broadleaf090" parent="MovableProps/Trees" instance=ExtResource("broadleaf")]
+transform = Transform3D(-0.3476, 0, -0.9251, 0, 0.9883, 0, 0.9251, 0, -0.3476, 0.61, 0, -49.08)
+seed_value = 89
+
+[node name="Broadleaf094" parent="MovableProps/Trees" instance=ExtResource("broadleaf")]
+transform = Transform3D(-0.8581, 0, -0.2716, 0, 0.9001, 0, 0.2716, 0, -0.8581, -49.69, 0, -44.23)
+seed_value = 93
+
+[node name="Broadleaf098" parent="MovableProps/Trees" instance=ExtResource("broadleaf")]
+transform = Transform3D(-1.0614, 0, 0.4149, 0, 1.1396, 0, -0.4149, 0, -1.0614, 62.69, 0, -28.40)
+seed_value = 97
+
+[node name="Pine102" parent="MovableProps/Trees" instance=ExtResource("pine")]
+transform = Transform3D(0.7396, 0, -0.4593, 0, 0.8706, 0, 0.4593, 0, 0.7396, -6.36, 0, -53.19)
+seed_value = 101
+
+[node name="Pine103" parent="MovableProps/Trees" instance=ExtResource("pine")]
+transform = Transform3D(-0.3780, 0, 0.8969, 0, 0.9733, 0, -0.8969, 0, -0.3780, 50.13, 0, -18.96)
+seed_value = 102
+
+[node name="Pine106" parent="MovableProps/Trees" instance=ExtResource("pine")]
+transform = Transform3D(0.0555, 0, 0.9090, 0, 0.9106, 0, -0.9090, 0, 0.0555, -37.86, 0, -46.89)
+seed_value = 105
+
+[node name="Pine107" parent="MovableProps/Trees" instance=ExtResource("pine")]
+transform = Transform3D(0.4865, 0, -0.8012, 0, 0.9374, 0, 0.8012, 0, 0.4865, -25.30, 0, -65.07)
+seed_value = 106
+
+[node name="Pine108" parent="MovableProps/Trees" instance=ExtResource("pine")]
+transform = Transform3D(0.1328, 0, -0.9830, 0, 0.9920, 0, 0.9830, 0, 0.1328, -21.93, 0, -55.76)
+seed_value = 107
+
+[node name="Pine109" parent="MovableProps/Trees" instance=ExtResource("pine")]
+transform = Transform3D(-0.7051, 0, -0.6286, 0, 0.9446, 0, 0.6286, 0, -0.7051, -20.53, 0, -40.16)
+seed_value = 108
+
+[node name="Pine112" parent="MovableProps/Trees" instance=ExtResource("pine")]
+transform = Transform3D(-1.1253, 0, -0.2007, 0, 1.1431, 0, 0.2007, 0, -1.1253, -16.14, 0, -69.83)
+seed_value = 111
+
+[node name="Broadleaf116" parent="MovableProps/Trees" instance=ExtResource("broadleaf")]
+transform = Transform3D(-0.7200, 0, -0.7546, 0, 1.0430, 0, 0.7546, 0, -0.7200, -28.26, 0, -42.09)
+seed_value = 115
+
+[node name="Pine118" parent="MovableProps/Trees" instance=ExtResource("pine")]
+transform = Transform3D(-0.3332, 0, -0.9549, 0, 1.0113, 0, 0.9549, 0, -0.3332, -40.28, 0, -58.19)
+seed_value = 117
+
+[node name="Pine120" parent="MovableProps/Trees" instance=ExtResource("pine")]
+transform = Transform3D(-0.8340, 0, 0.3911, 0, 0.9211, 0, -0.3911, 0, -0.8340, 30.89, 0, -63.50)
+seed_value = 119
+
+[node name="Pine121" parent="MovableProps/Trees" instance=ExtResource("pine")]
+transform = Transform3D(-0.4792, 0, -0.9401, 0, 1.0551, 0, 0.9401, 0, -0.4792, 23.26, 0, -63.42)
+seed_value = 120
+
+[node name="Pine123" parent="MovableProps/Trees" instance=ExtResource("pine")]
+transform = Transform3D(-0.6707, 0, 0.6551, 0, 0.9376, 0, -0.6551, 0, -0.6707, -35.71, 0, -51.78)
+seed_value = 122
+
+[node name="Broadleaf125" parent="MovableProps/Trees" instance=ExtResource("broadleaf")]
+transform = Transform3D(0.6481, 0, -0.8119, 0, 1.0389, 0, 0.8119, 0, 0.6481, 0.45, 0, -58.48)
+seed_value = 124
+
+[node name="Pine126" parent="MovableProps/Trees" instance=ExtResource("pine")]
+transform = Transform3D(0.8056, 0, -0.6353, 0, 1.0260, 0, 0.6353, 0, 0.8056, -30.87, 0, -64.82)
+seed_value = 125
+
+[node name="Pine127" parent="MovableProps/Trees" instance=ExtResource("pine")]
+transform = Transform3D(-0.6740, 0, 0.6817, 0, 0.9587, 0, -0.6817, 0, -0.6740, 2.29, 0, -53.63)
+seed_value = 126
+
+[node name="Pine129" parent="MovableProps/Trees" instance=ExtResource("pine")]
+transform = Transform3D(0.1128, 0, 1.1314, 0, 1.1370, 0, -1.1314, 0, 0.1128, -5.27, 0, -48.81)
+seed_value = 128
+
+[node name="Pine130" parent="MovableProps/Trees" instance=ExtResource("pine")]
+transform = Transform3D(0.2736, 0, -0.9102, 0, 0.9504, 0, 0.9102, 0, 0.2736, 22.44, 0, -67.25)
+seed_value = 129
+
+[node name="Pine131" parent="MovableProps/Trees" instance=ExtResource("pine")]
+transform = Transform3D(0.5047, 0, 0.9562, 0, 1.0813, 0, -0.9562, 0, 0.5047, -1.26, 0, -63.50)
+seed_value = 130
+
+[node name="Pine132" parent="MovableProps/Trees" instance=ExtResource("pine")]
+transform = Transform3D(-0.4909, 0, -0.9466, 0, 1.0664, 0, 0.9466, 0, -0.4909, 19.75, 0, -61.67)
+seed_value = 131
+
+[node name="Pine133" parent="MovableProps/Trees" instance=ExtResource("pine")]
+transform = Transform3D(0.6565, 0, -0.9283, 0, 1.1370, 0, 0.9283, 0, 0.6565, 27.05, 0, -62.14)
+seed_value = 132
+
+[node name="Pine136" parent="MovableProps/Trees" instance=ExtResource("pine")]
+transform = Transform3D(0.4354, 0, 0.7446, 0, 0.8626, 0, -0.7446, 0, 0.4354, -22.70, 0, -46.06)
+seed_value = 135
+
+[node name="Pine137" parent="MovableProps/Trees" instance=ExtResource("pine")]
+transform = Transform3D(-0.6348, 0, -0.8058, 0, 1.0258, 0, 0.8058, 0, -0.6348, -48.86, 0, -51.27)
+seed_value = 136
+
+[node name="Pine140" parent="MovableProps/Trees" instance=ExtResource("pine")]
+transform = Transform3D(0.6843, 0, 0.5906, 0, 0.9039, 0, -0.5906, 0, 0.6843, -7.70, 0, -68.40)
+seed_value = 139
+
+[node name="Pine143" parent="MovableProps/Trees" instance=ExtResource("pine")]
+transform = Transform3D(-0.1241, 0, -0.8664, 0, 0.8752, 0, 0.8664, 0, -0.1241, -28.81, 0, -53.55)
+seed_value = 142
+
+[node name="Pine144" parent="MovableProps/Trees" instance=ExtResource("pine")]
+transform = Transform3D(1.0626, 0, -0.1656, 0, 1.0754, 0, 0.1656, 0, 1.0626, -23.33, 0, -37.02)
+seed_value = 143
+
+[node name="Pine146" parent="MovableProps/Trees" instance=ExtResource("pine")]
+transform = Transform3D(0.7601, 0, 0.5627, 0, 0.9457, 0, -0.5627, 0, 0.7601, 5.62, 0, -69.03)
+seed_value = 145
+
+[node name="Pine147" parent="MovableProps/Trees" instance=ExtResource("pine")]
+transform = Transform3D(0.4218, 0, -0.9581, 0, 1.0468, 0, 0.9581, 0, 0.4218, 55.01, 0, -20.32)
+seed_value = 146
+
+[node name="Pine148" parent="MovableProps/Trees" instance=ExtResource("pine")]
+transform = Transform3D(0.3533, 0, -1.0578, 0, 1.1152, 0, 1.0578, 0, 0.3533, -41.18, 0, -41.12)
+seed_value = 147
+
+[node name="Pine152" parent="MovableProps/Trees" instance=ExtResource("pine")]
+transform = Transform3D(0.9626, 0, -0.4990, 0, 1.0843, 0, 0.4990, 0, 0.9626, 13.85, 0, -64.61)
+seed_value = 151
+
+[node name="Pine155" parent="MovableProps/Trees" instance=ExtResource("pine")]
+transform = Transform3D(0.0439, 0, -1.0856, 0, 1.0864, 0, 1.0856, 0, 0.0439, 13.36, 0, -70.68)
+seed_value = 154
+
+[node name="Pine156" parent="MovableProps/Trees" instance=ExtResource("pine")]
+transform = Transform3D(0.9555, 0, -0.2347, 0, 0.9839, 0, 0.2347, 0, 0.9555, -1.83, 0, -43.61)
+seed_value = 155
+
+[node name="Broadleaf157" parent="MovableProps/Trees" instance=ExtResource("broadleaf")]
+transform = Transform3D(-0.5245, 0, 0.7721, 0, 0.9334, 0, -0.7721, 0, -0.5245, 60.23, 0, -76.98)
+seed_value = 157
+
+[node name="Pine158" parent="MovableProps/Trees" instance=ExtResource("pine")]
+transform = Transform3D(0.7163, 0, -0.8810, 0, 1.1354, 0, 0.8810, 0, 0.7163, 74.25, 0, -35.93)
+seed_value = 158
+
+[node name="Pine159" parent="MovableProps/Trees" instance=ExtResource("pine")]
+transform = Transform3D(0.8504, 0, 0.7455, 0, 1.1309, 0, -0.7455, 0, 0.8504, -37.75, 0, -74.90)
+seed_value = 159
+
+[node name="Broadleaf160" parent="MovableProps/Trees" instance=ExtResource("broadleaf")]
+transform = Transform3D(-0.2962, 0, -0.8187, 0, 0.8706, 0, 0.8187, 0, -0.2962, -85.01, 0, -55.51)
+seed_value = 160
+
+[node name="Pine161" parent="MovableProps/Trees" instance=ExtResource("pine")]
+transform = Transform3D(0.7522, 0, 0.5821, 0, 0.9511, 0, -0.5821, 0, 0.7522, 34.46, 0, -87.38)
+seed_value = 161
+
+[node name="Pine162" parent="MovableProps/Trees" instance=ExtResource("pine")]
+transform = Transform3D(-0.3879, 0, 0.7874, 0, 0.8778, 0, -0.7874, 0, -0.3879, 91.20, 0, -76.51)
+seed_value = 162
+
+[node name="Pine163" parent="MovableProps/Trees" instance=ExtResource("pine")]
+transform = Transform3D(-0.4855, 0, -0.8085, 0, 0.9431, 0, 0.8085, 0, -0.4855, -71.60, 0, -74.09)
+seed_value = 163
+
+[node name="Pine164" parent="MovableProps/Trees" instance=ExtResource("pine")]
+transform = Transform3D(0.5583, 0, 1.0017, 0, 1.1468, 0, -1.0017, 0, 0.5583, -43.19, 0, -94.59)
+seed_value = 164
+
+[node name="Pine165" parent="MovableProps/Trees" instance=ExtResource("pine")]
+transform = Transform3D(-0.9029, 0, -0.6074, 0, 1.0881, 0, 0.6074, 0, -0.9029, -37.17, 0, -69.38)
+seed_value = 165
+
+[node name="Broadleaf166" parent="MovableProps/Trees" instance=ExtResource("broadleaf")]
+transform = Transform3D(1.1085, 0, -0.0566, 0, 1.1100, 0, 0.0566, 0, 1.1085, -74.08, 0, -92.86)
+seed_value = 166
+
+[node name="Pine167" parent="MovableProps/Trees" instance=ExtResource("pine")]
+transform = Transform3D(0.7604, 0, 0.8289, 0, 1.1248, 0, -0.8289, 0, 0.7604, -71.47, 0, -85.32)
+seed_value = 167
+
+[node name="Pine168" parent="MovableProps/Trees" instance=ExtResource("pine")]
+transform = Transform3D(0.1600, 0, -1.0596, 0, 1.0716, 0, 1.0596, 0, 0.1600, -34.85, 0, -91.26)
+seed_value = 168
+
+[node name="Pine169" parent="MovableProps/Trees" instance=ExtResource("pine")]
+transform = Transform3D(0.9450, 0, 0.1915, 0, 0.9642, 0, -0.1915, 0, 0.9450, -56.45, 0, -82.47)
+seed_value = 169
+
+[node name="Pine170" parent="MovableProps/Trees" instance=ExtResource("pine")]
+transform = Transform3D(-0.7492, 0, -0.7752, 0, 1.0781, 0, 0.7752, 0, -0.7492, -8.02, 0, -64.22)
+seed_value = 170
+
+[node name="Pine171" parent="MovableProps/Trees" instance=ExtResource("pine")]
+transform = Transform3D(0.0401, 0, -1.0773, 0, 1.0780, 0, 1.0773, 0, 0.0401, -3.58, 0, -70.35)
+seed_value = 171
+
+[node name="Broadleaf172" parent="MovableProps/Trees" instance=ExtResource("broadleaf")]
+transform = Transform3D(1.0311, 0, 0.2879, 0, 1.0706, 0, -0.2879, 0, 1.0311, -92.18, 0, -59.75)
+seed_value = 172
+
+[node name="Pine173" parent="MovableProps/Trees" instance=ExtResource("pine")]
+transform = Transform3D(1.0886, 0, -0.3119, 0, 1.1324, 0, 0.3119, 0, 1.0886, 38.40, 0, -84.39)
+seed_value = 173
+
+[node name="Pine174" parent="MovableProps/Trees" instance=ExtResource("pine")]
+transform = Transform3D(0.2124, 0, -0.9319, 0, 0.9558, 0, 0.9319, 0, 0.2124, 21.33, 0, -92.82)
+seed_value = 174
+
+[node name="Broadleaf175" parent="MovableProps/Trees" instance=ExtResource("broadleaf")]
+transform = Transform3D(-1.0288, 0, 0.4709, 0, 1.1314, 0, -0.4709, 0, -1.0288, 1.32, 0, -78.06)
+seed_value = 175
+
+[node name="Pine176" parent="MovableProps/Trees" instance=ExtResource("pine")]
+transform = Transform3D(-0.7625, 0, -0.5679, 0, 0.9507, 0, 0.5679, 0, -0.7625, -91.10, 0, -69.19)
+seed_value = 176
+
+[node name="Pine177" parent="MovableProps/Trees" instance=ExtResource("pine")]
+transform = Transform3D(-0.9247, 0, 0.5659, 0, 1.0841, 0, -0.5659, 0, -0.9247, 23.18, 0, -76.40)
+seed_value = 177
+
+[node name="Pine178" parent="MovableProps/Trees" instance=ExtResource("pine")]
+transform = Transform3D(1.0162, 0, -0.2999, 0, 1.0596, 0, 0.2999, 0, 1.0162, 42.03, 0, -80.19)
+seed_value = 178
+
+[node name="Pine179" parent="MovableProps/Trees" instance=ExtResource("pine")]
+transform = Transform3D(0.8125, 0, -0.5155, 0, 0.9622, 0, 0.5155, 0, 0.8125, 13.87, 0, -82.09)
+seed_value = 179
+
+[node name="Broadleaf180" parent="MovableProps/Trees" instance=ExtResource("broadleaf")]
+transform = Transform3D(-0.7426, 0, -0.4943, 0, 0.8921, 0, 0.4943, 0, -0.7426, 85.52, 0, -90.35)
+seed_value = 180
+
+[node name="Pine181" parent="MovableProps/Trees" instance=ExtResource("pine")]
+transform = Transform3D(-0.9098, 0, 0.6183, 0, 1.1000, 0, -0.6183, 0, -0.9098, 59.63, 0, -86.02)
+seed_value = 181
+
+[node name="Pine182" parent="MovableProps/Trees" instance=ExtResource("pine")]
+transform = Transform3D(-0.1617, 0, 0.9209, 0, 0.9350, 0, -0.9209, 0, -0.1617, 55.37, 0, -80.18)
+seed_value = 182
+
+[node name="Pine183" parent="MovableProps/Trees" instance=ExtResource("pine")]
+transform = Transform3D(-0.7405, 0, 0.6097, 0, 0.9592, 0, -0.6097, 0, -0.7405, 63.76, 0, -93.94)
+seed_value = 183
+
+[node name="Pine184" parent="MovableProps/Trees" instance=ExtResource("pine")]
+transform = Transform3D(0.0360, 0, 0.9735, 0, 0.9742, 0, -0.9735, 0, 0.0360, -32.90, 0, -86.67)
+seed_value = 184
+
+[node name="Pine185" parent="MovableProps/Trees" instance=ExtResource("pine")]
+transform = Transform3D(0.1791, 0, 1.0128, 0, 1.0285, 0, -1.0128, 0, 0.1791, -9.53, 0, -81.86)
+seed_value = 185
+
+[node name="Pine186" parent="MovableProps/Trees" instance=ExtResource("pine")]
+transform = Transform3D(-0.9068, 0, 0.2010, 0, 0.9288, 0, -0.2010, 0, -0.9068, -56.41, 0, -86.66)
+seed_value = 186
+
+[node name="Pine187" parent="MovableProps/Trees" instance=ExtResource("pine")]
+transform = Transform3D(-0.1778, 0, 1.1089, 0, 1.1231, 0, -1.1089, 0, -0.1778, -16.24, 0, -86.54)
+seed_value = 187
+
+[node name="Pine188" parent="MovableProps/Trees" instance=ExtResource("pine")]
+transform = Transform3D(0.1402, 0, -0.8936, 0, 0.9045, 0, 0.8936, 0, 0.1402, 8.50, 0, -65.09)
+seed_value = 188
+
+[node name="Pine189" parent="MovableProps/Trees" instance=ExtResource("pine")]
+transform = Transform3D(0.7454, 0, 0.7039, 0, 1.0252, 0, -0.7039, 0, 0.7454, -50.37, 0, -93.48)
+seed_value = 189
+
+[node name="Pine190" parent="MovableProps/Trees" instance=ExtResource("pine")]
+transform = Transform3D(0.3493, 0, 1.0871, 0, 1.1419, 0, -1.0871, 0, 0.3493, -30.94, 0, -71.52)
+seed_value = 190
+
+[node name="Pine191" parent="MovableProps/Trees" instance=ExtResource("pine")]
+transform = Transform3D(0.0750, 0, 1.0372, 0, 1.0399, 0, -1.0372, 0, 0.0750, -93.36, 0, -65.81)
+seed_value = 191
+
+[node name="Broadleaf192" parent="MovableProps/Trees" instance=ExtResource("broadleaf")]
+transform = Transform3D(-0.7515, 0, 0.8008, 0, 1.0982, 0, -0.8008, 0, -0.7515, -29.30, 0, -87.39)
+seed_value = 192
+
+[node name="Pine193" parent="MovableProps/Trees" instance=ExtResource("pine")]
+transform = Transform3D(0.2930, 0, -0.9965, 0, 1.0387, 0, 0.9965, 0, 0.2930, -32.04, 0, -42.35)
+seed_value = 193
+
+[node name="Pine194" parent="MovableProps/Trees" instance=ExtResource("pine")]
+transform = Transform3D(-0.3945, 0, 0.9850, 0, 1.0611, 0, -0.9850, 0, -0.3945, -80.26, 0, -54.47)
+seed_value = 194
+
+[node name="Pine195" parent="MovableProps/Trees" instance=ExtResource("pine")]
+transform = Transform3D(-0.8158, 0, -0.4679, 0, 0.9404, 0, 0.4679, 0, -0.8158, -64.93, 0, -80.80)
+seed_value = 195
+
+[node name="Pine196" parent="MovableProps/Trees" instance=ExtResource("pine")]
+transform = Transform3D(-0.2249, 0, -0.9822, 0, 1.0076, 0, 0.9822, 0, -0.2249, -63.85, 0, -70.06)
+seed_value = 196
+
+[node name="Pine197" parent="MovableProps/Trees" instance=ExtResource("pine")]
+transform = Transform3D(0.8003, 0, 0.3427, 0, 0.8706, 0, -0.3427, 0, 0.8003, 49.03, 0, -88.70)
+seed_value = 197
+
+[node name="Broadleaf198" parent="MovableProps/Trees" instance=ExtResource("broadleaf")]
+transform = Transform3D(0.2883, 0, -0.8005, 0, 0.8509, 0, 0.8005, 0, 0.2883, 93.61, 0, -36.55)
+seed_value = 198
+
+[node name="Pine199" parent="MovableProps/Trees" instance=ExtResource("pine")]
+transform = Transform3D(0.0131, 0, -0.9022, 0, 0.9023, 0, 0.9022, 0, 0.0131, -36.00, 0, -59.89)
+seed_value = 199
+
+[node name="Broadleaf200" parent="MovableProps/Trees" instance=ExtResource("broadleaf")]
+transform = Transform3D(0.9469, 0, -0.2786, 0, 0.9870, 0, 0.2786, 0, 0.9469, -41.21, 0, -65.21)
+seed_value = 200
+
+[node name="Pine201" parent="MovableProps/Trees" instance=ExtResource("pine")]
+transform = Transform3D(0.5900, 0, -0.8578, 0, 1.0411, 0, 0.8578, 0, 0.5900, -50.17, 0, -78.50)
+seed_value = 201
+
+[node name="Broadleaf202" parent="MovableProps/Trees" instance=ExtResource("broadleaf")]
+transform = Transform3D(0.6909, 0, -0.5452, 0, 0.8801, 0, 0.5452, 0, 0.6909, 68.11, 0, -75.29)
+seed_value = 202
+
+[node name="Broadleaf203" parent="MovableProps/Trees" instance=ExtResource("broadleaf")]
+transform = Transform3D(0.9306, 0, 0.2536, 0, 0.9645, 0, -0.2536, 0, 0.9306, 81.49, 0, -38.08)
+seed_value = 203
+
+[node name="Pine204" parent="MovableProps/Trees" instance=ExtResource("pine")]
+transform = Transform3D(0.1128, 0, 1.1017, 0, 1.1075, 0, -1.1017, 0, 0.1128, -58.00, 0, -65.72)
+seed_value = 204
+
+[node name="Broadleaf205" parent="MovableProps/Trees" instance=ExtResource("broadleaf")]
+transform = Transform3D(1.0399, 0, 0.1121, 0, 1.0460, 0, -0.1121, 0, 1.0399, -48.29, 0, -55.89)
+seed_value = 205
+
+[node name="Pine206" parent="MovableProps/Trees" instance=ExtResource("pine")]
+transform = Transform3D(-0.9585, 0, 0.2126, 0, 0.9818, 0, -0.2126, 0, -0.9585, 82.37, 0, -72.21)
+seed_value = 206
+
+[node name="Pine207" parent="MovableProps/Trees" instance=ExtResource("pine")]
+transform = Transform3D(0.4558, 0, -0.8731, 0, 0.9849, 0, 0.8731, 0, 0.4558, -89.11, 0, -74.42)
+seed_value = 207
+
+[node name="Broadleaf208" parent="MovableProps/Trees" instance=ExtResource("broadleaf")]
+transform = Transform3D(0.7947, 0, -0.4951, 0, 0.9363, 0, 0.4951, 0, 0.7947, 62.10, 0, -73.65)
+seed_value = 208
+
+[node name="Pine209" parent="MovableProps/Trees" instance=ExtResource("pine")]
+transform = Transform3D(0.8797, 0, -0.1806, 0, 0.8981, 0, 0.1806, 0, 0.8797, -28.35, 0, -76.20)
+seed_value = 209
+
+[node name="Pine210" parent="MovableProps/Trees" instance=ExtResource("pine")]
+transform = Transform3D(-0.4077, 0, -0.8423, 0, 0.9358, 0, 0.8423, 0, -0.4077, -83.14, 0, -67.86)
+seed_value = 210
+
+[node name="Pine211" parent="MovableProps/Trees" instance=ExtResource("pine")]
+transform = Transform3D(-0.4782, 0, -1.0230, 0, 1.1292, 0, 1.0230, 0, -0.4782, 2.04, 0, -71.86)
+seed_value = 211
+
+[node name="Pine212" parent="MovableProps/Trees" instance=ExtResource("pine")]
+transform = Transform3D(0.9437, 0, 0.5766, 0, 1.1059, 0, -0.5766, 0, 0.9437, 58.89, 0, -70.79)
+seed_value = 212
+
+[node name="Pine213" parent="MovableProps/Trees" instance=ExtResource("pine")]
+transform = Transform3D(1.1027, 0, 0.2896, 0, 1.1401, 0, -0.2896, 0, 1.1027, 16.88, 0, -74.74)
+seed_value = 213
+
+[node name="Broadleaf214" parent="MovableProps/Trees" instance=ExtResource("broadleaf")]
+transform = Transform3D(0.4729, 0, -0.9406, 0, 1.0528, 0, 0.9406, 0, 0.4729, -82.96, 0, -60.21)
+seed_value = 214
+
+[node name="Pine215" parent="MovableProps/Trees" instance=ExtResource("pine")]
+transform = Transform3D(-0.1530, 0, -1.0691, 0, 1.0800, 0, 1.0691, 0, -0.1530, -63.66, 0, -60.40)
+seed_value = 215
+
+[node name="Pine216" parent="MovableProps/Trees" instance=ExtResource("pine")]
+transform = Transform3D(1.0285, 0, -0.0831, 0, 1.0319, 0, 0.0831, 0, 1.0285, -92.77, 0, -53.88)
+seed_value = 216
+
+[node name="Broadleaf217" parent="MovableProps/Trees" instance=ExtResource("broadleaf")]
+transform = Transform3D(0.7752, 0, -0.4904, 0, 0.9173, 0, 0.4904, 0, 0.7752, -30.97, 0, -47.99)
+seed_value = 217
+
+[node name="Pine218" parent="MovableProps/Trees" instance=ExtResource("pine")]
+transform = Transform3D(0.3916, 0, 1.0192, 0, 1.0919, 0, -1.0192, 0, 0.3916, -62.00, 0, -51.78)
+seed_value = 218
+
+[node name="Pine219" parent="MovableProps/Trees" instance=ExtResource("pine")]
+transform = Transform3D(-0.9093, 0, 0.3890, 0, 0.9890, 0, -0.3890, 0, -0.9093, 9.43, 0, -69.00)
+seed_value = 219
+
+[node name="Pine220" parent="MovableProps/Trees" instance=ExtResource("pine")]
+transform = Transform3D(0.5377, 0, -0.7151, 0, 0.8947, 0, 0.7151, 0, 0.5377, -26.88, 0, -81.32)
+seed_value = 220
+
+[node name="Pine221" parent="MovableProps/Trees" instance=ExtResource("pine")]
+transform = Transform3D(0.0058, 0, -1.1066, 0, 1.1067, 0, 1.1066, 0, 0.0058, 77.79, 0, -81.61)
+seed_value = 221
+
+[node name="Broadleaf222" parent="MovableProps/Trees" instance=ExtResource("broadleaf")]
+transform = Transform3D(-0.1086, 0, -0.8535, 0, 0.8604, 0, 0.8535, 0, -0.1086, -73.67, 0, -59.13)
+seed_value = 222
+
+[node name="Pine223" parent="MovableProps/Trees" instance=ExtResource("pine")]
+transform = Transform3D(-0.2244, 0, -1.1059, 0, 1.1284, 0, 1.1059, 0, -0.2244, -86.17, 0, -81.40)
+seed_value = 223
+
+[node name="Broadleaf224" parent="MovableProps/Trees" instance=ExtResource("broadleaf")]
+transform = Transform3D(1.0942, 0, -0.2803, 0, 1.1295, 0, 0.2803, 0, 1.0942, 35.67, 0, -71.63)
+seed_value = 224
+
+[node name="Pine225" parent="MovableProps/Trees" instance=ExtResource("pine")]
+transform = Transform3D(-0.0520, 0, -1.0597, 0, 1.0610, 0, 1.0597, 0, -0.0520, 3.96, 0, -94.87)
+seed_value = 225
+
+[node name="Pine226" parent="MovableProps/Trees" instance=ExtResource("pine")]
+transform = Transform3D(0.1300, 0, -0.9317, 0, 0.9407, 0, 0.9317, 0, 0.1300, -76.59, 0, -67.14)
+seed_value = 226
+
+[node name="Broadleaf227" parent="MovableProps/Trees" instance=ExtResource("broadleaf")]
+transform = Transform3D(-0.0934, 0, 0.9393, 0, 0.9439, 0, -0.9393, 0, -0.0934, -46.36, 0, -71.28)
+seed_value = 227
+
+[node name="Pine228" parent="MovableProps/Trees" instance=ExtResource("pine")]
+transform = Transform3D(-0.3434, 0, 0.8845, 0, 0.9489, 0, -0.8845, 0, -0.3434, -52.70, 0, -87.61)
+seed_value = 228
+
+[node name="Broadleaf229" parent="MovableProps/Trees" instance=ExtResource("broadleaf")]
+transform = Transform3D(0.5061, 0, 0.6972, 0, 0.8615, 0, -0.6972, 0, 0.5061, -62.84, 0, -93.48)
+seed_value = 229
+
+[node name="Pine230" parent="MovableProps/Trees" instance=ExtResource("pine")]
+transform = Transform3D(0.1928, 0, 0.9128, 0, 0.9330, 0, -0.9128, 0, 0.1928, 9.06, 0, -93.27)
+seed_value = 230
+
+[node name="Broadleaf231" parent="MovableProps/Trees" instance=ExtResource("broadleaf")]
+transform = Transform3D(-0.0765, 0, -0.8526, 0, 0.8561, 0, 0.8526, 0, -0.0765, -61.91, 0, -63.58)
+seed_value = 231
+
+[node name="Broadleaf232" parent="MovableProps/Trees" instance=ExtResource("broadleaf")]
+transform = Transform3D(-0.5438, 0, 0.9534, 0, 1.0976, 0, -0.9534, 0, -0.5438, 90.86, 0, -69.15)
+seed_value = 232
+
+[node name="Pine233" parent="MovableProps/Trees" instance=ExtResource("pine")]
+transform = Transform3D(0.7227, 0, -0.7809, 0, 1.0640, 0, 0.7809, 0, 0.7227, -1.36, 0, -89.78)
+seed_value = 233
+
+[node name="Pine234" parent="MovableProps/Trees" instance=ExtResource("pine")]
+transform = Transform3D(-0.7700, 0, -0.3807, 0, 0.8590, 0, 0.3807, 0, -0.7700, 70.39, 0, -38.26)
+seed_value = 234
+
+[node name="Pine235" parent="MovableProps/Trees" instance=ExtResource("pine")]
+transform = Transform3D(0.4821, 0, 0.9067, 0, 1.0269, 0, -0.9067, 0, 0.4821, -52.48, 0, -50.48)
+seed_value = 235
+
+[node name="Pine236" parent="MovableProps/Trees" instance=ExtResource("pine")]
+transform = Transform3D(0.3791, 0, -1.0543, 0, 1.1204, 0, 1.0543, 0, 0.3791, -18.45, 0, -82.92)
+seed_value = 236
+
+[node name="Pine237" parent="MovableProps/Trees" instance=ExtResource("pine")]
+transform = Transform3D(-0.9845, 0, -0.2293, 0, 1.0108, 0, 0.2293, 0, -0.9845, -93.83, 0, -94.53)
+seed_value = 237
+
+[node name="Broadleaf238" parent="MovableProps/Trees" instance=ExtResource("broadleaf")]
+transform = Transform3D(1.0302, 0, 0.3852, 0, 1.0998, 0, -0.3852, 0, 1.0302, 77.88, 0, -37.88)
+seed_value = 238
+
+[node name="Pine239" parent="MovableProps/Trees" instance=ExtResource("pine")]
+transform = Transform3D(-1.1000, 0, -0.1689, 0, 1.1129, 0, 0.1689, 0, -1.1000, -81.89, 0, -81.61)
+seed_value = 239
+
+[node name="Broadleaf240" parent="MovableProps/Trees" instance=ExtResource("broadleaf")]
+transform = Transform3D(-0.0585, 0, 0.9394, 0, 0.9412, 0, -0.9394, 0, -0.0585, -11.31, 0, -74.25)
+seed_value = 240
+
+[node name="Broadleaf241" parent="MovableProps/Trees" instance=ExtResource("broadleaf")]
+transform = Transform3D(0.8158, 0, 0.5995, 0, 1.0124, 0, -0.5995, 0, 0.8158, 73.79, 0, -77.31)
+seed_value = 241
+
+[node name="Pine242" parent="MovableProps/Trees" instance=ExtResource("pine")]
+transform = Transform3D(-0.9222, 0, 0.5959, 0, 1.0980, 0, -0.5959, 0, -0.9222, 90.98, 0, -86.39)
+seed_value = 242
+
+[node name="Broadleaf243" parent="MovableProps/Trees" instance=ExtResource("broadleaf")]
+transform = Transform3D(1.0706, 0, -0.3257, 0, 1.1191, 0, 0.3257, 0, 1.0706, 53.33, 0, -86.42)
+seed_value = 243
+
+[node name="Pine244" parent="MovableProps/Trees" instance=ExtResource("pine")]
+transform = Transform3D(0.8448, 0, 0.6857, 0, 1.0881, 0, -0.6857, 0, 0.8448, -79.88, 0, -63.82)
+seed_value = 244
+
+[node name="Pine245" parent="MovableProps/Trees" instance=ExtResource("pine")]
+transform = Transform3D(-0.6313, 0, -0.6739, 0, 0.9234, 0, 0.6739, 0, -0.6313, 43.40, 0, -83.74)
+seed_value = 245
+
+[node name="Pine246" parent="MovableProps/Trees" instance=ExtResource("pine")]
+transform = Transform3D(-0.7989, 0, -0.8026, 0, 1.1324, 0, 0.8026, 0, -0.7989, 77.72, 0, -34.27)
+seed_value = 246
+
+[node name="Broadleaf247" parent="MovableProps/Trees" instance=ExtResource("broadleaf")]
+transform = Transform3D(0.3447, 0, -0.8941, 0, 0.9582, 0, 0.8941, 0, 0.3447, -6.59, 0, -44.47)
+seed_value = 247
+
+[node name="Broadleaf248" parent="MovableProps/Trees" instance=ExtResource("broadleaf")]
+transform = Transform3D(-0.8360, 0, -0.5286, 0, 0.9891, 0, 0.5286, 0, -0.8360, 15.26, 0, -50.47)
+seed_value = 248
+
+[node name="Broadleaf249" parent="MovableProps/Trees" instance=ExtResource("broadleaf")]
+transform = Transform3D(0.9402, 0, -0.2986, 0, 0.9865, 0, 0.2986, 0, 0.9402, 29.02, 0, -93.39)
+seed_value = 249
+
+[node name="Pine250" parent="MovableProps/Trees" instance=ExtResource("pine")]
+transform = Transform3D(0.8040, 0, 0.6500, 0, 1.0339, 0, -0.6500, 0, 0.8040, -26.71, 0, -94.24)
+seed_value = 250
+
+[node name="Broadleaf251" parent="MovableProps/Trees" instance=ExtResource("broadleaf")]
+transform = Transform3D(-0.8550, 0, 0.5973, 0, 1.0430, 0, -0.5973, 0, -0.8550, 64.15, 0, -70.55)
+seed_value = 251
+
+[node name="Broadleaf252" parent="MovableProps/Trees" instance=ExtResource("broadleaf")]
+transform = Transform3D(0.2101, 0, 0.3173, 0, 0.3806, 0, -0.3173, 0, 0.2101, 22.99, 0, 12.42)
+seed_value = 252
+
+[node name="Pine253" parent="MovableProps/Trees" instance=ExtResource("pine")]
+transform = Transform3D(-0.2607, 0, 0.3118, 0, 0.4064, 0, -0.3118, 0, -0.2607, 39.51, 0, 5.91)
+seed_value = 253
+
+[node name="Broadleaf254" parent="MovableProps/Trees" instance=ExtResource("broadleaf")]
+transform = Transform3D(1.0012, 0, -0.0956, 0, 1.0058, 0, 0.0956, 0, 1.0012, 36.88, 0, 12.90)
+seed_value = 254
+
+[node name="Pine255" parent="MovableProps/Trees" instance=ExtResource("pine")]
+transform = Transform3D(0.2745, 0, -0.8435, 0, 0.8871, 0, 0.8435, 0, 0.2745, 29.53, 0, -5.02)
+seed_value = 255
+
+[node name="Pine256" parent="MovableProps/Trees" instance=ExtResource("pine")]
+transform = Transform3D(0.7520, 0, -0.6904, 0, 1.0209, 0, 0.6904, 0, 0.7520, 32.75, 0, 2.19)
+seed_value = 256
+
+[node name="Broadleaf257" parent="MovableProps/Trees" instance=ExtResource("broadleaf")]
+transform = Transform3D(-0.1611, 0, -0.9939, 0, 1.0068, 0, 0.9939, 0, -0.1611, 26.07, 0, 4.58)
+seed_value = 257
+
+[node name="Broadleaf258" parent="MovableProps/Trees" instance=ExtResource("broadleaf")]
+transform = Transform3D(-0.6417, 0, 0.7409, 0, 0.9802, 0, -0.7409, 0, -0.6417, 22.15, 0, -10.58)
+seed_value = 258
+
+[node name="Broadleaf259" parent="MovableProps/Trees" instance=ExtResource("broadleaf")]
+transform = Transform3D(-0.1819, 0, -0.4207, 0, 0.4583, 0, 0.4207, 0, -0.1819, 27.72, 0, 8.54)
+seed_value = 259
+
+[node name="Broadleaf260" parent="MovableProps/Trees" instance=ExtResource("broadleaf")]
+transform = Transform3D(0.1130, 0, 0.5884, 0, 0.5992, 0, -0.5884, 0, 0.1130, 31.30, 0, 8.95)
+seed_value = 260
+
+[node name="Broadleaf261" parent="MovableProps/Trees" instance=ExtResource("broadleaf")]
+transform = Transform3D(-0.5964, 0, -0.0310, 0, 0.5972, 0, 0.0310, 0, -0.5964, 30.68, 0, -8.34)
+seed_value = 261
+
+[node name="Pine262" parent="MovableProps/Trees" instance=ExtResource("pine")]
+transform = Transform3D(0.4557, 0, -0.9862, 0, 1.0864, 0, 0.9862, 0, 0.4557, 23.35, 0, 8.17)
+seed_value = 262
+
+[node name="Broadleaf263" parent="MovableProps/Trees" instance=ExtResource("broadleaf")]
+transform = Transform3D(0.7577, 0, -0.4042, 0, 0.8587, 0, 0.4042, 0, 0.7577, 26.94, 0, -15.31)
+seed_value = 263
+
+[node name="Broadleaf264" parent="MovableProps/Trees" instance=ExtResource("broadleaf")]
+transform = Transform3D(0.4455, 0, -0.2435, 0, 0.5077, 0, 0.2435, 0, 0.4455, 31.39, 0, -12.42)
+seed_value = 264
+
+[node name="Pine265" parent="MovableProps/Trees" instance=ExtResource("pine")]
+transform = Transform3D(-0.1712, 0, -0.9024, 0, 0.9185, 0, 0.9024, 0, -0.1712, 35.09, 0, -16.86)
+seed_value = 265
+
+[node name="Pine266" parent="MovableProps/Trees" instance=ExtResource("pine")]
+transform = Transform3D(-0.8944, 0, 0.4159, 0, 0.9863, 0, -0.4159, 0, -0.8944, 28.20, 0, -1.01)
+seed_value = 266
+
+[node name="Pine267" parent="MovableProps/Trees" instance=ExtResource("pine")]
+transform = Transform3D(0.2764, 0, 0.9745, 0, 1.0130, 0, -0.9745, 0, 0.2764, 36.38, 0, -3.75)
+seed_value = 267
+
+[node name="Pine268" parent="MovableProps/Trees" instance=ExtResource("pine")]
+transform = Transform3D(0.8803, 0, -0.6359, 0, 1.0860, 0, 0.6359, 0, 0.8803, 42.68, 0, -0.13)
+seed_value = 268
+
+[node name="Pine269" parent="MovableProps/Trees" instance=ExtResource("pine")]
+transform = Transform3D(-0.6969, 0, 0.7200, 0, 1.0020, 0, -0.7200, 0, -0.6969, 41.84, 0, -11.45)
+seed_value = 269
+
+[node name="Broadleaf270" parent="MovableProps/Trees" instance=ExtResource("broadleaf")]
+transform = Transform3D(0.3092, 0, -0.2238, 0, 0.3817, 0, 0.2238, 0, 0.3092, 35.41, 0, 8.23)
+seed_value = 270
+
+[node name="Pine271" parent="MovableProps/Trees" instance=ExtResource("pine")]
+transform = Transform3D(0.1662, 0, -0.5296, 0, 0.5550, 0, 0.5296, 0, 0.1662, 28.83, 0, 3.78)
+seed_value = 271
+
+[node name="Pine272" parent="MovableProps/Trees" instance=ExtResource("pine")]
+transform = Transform3D(-0.6202, 0, 0.6056, 0, 0.8668, 0, -0.6056, 0, -0.6202, 23.99, 0, 0.29)
+seed_value = 272
+
+[node name="Broadleaf273" parent="MovableProps/Trees" instance=ExtResource("broadleaf")]
+transform = Transform3D(-0.4600, 0, -0.9440, 0, 1.0501, 0, 0.9440, 0, -0.4600, 32.35, 0, 13.74)
+seed_value = 273
+
+[node name="Broadleaf274" parent="MovableProps/Trees" instance=ExtResource("broadleaf")]
+transform = Transform3D(0.5741, 0, 0.0261, 0, 0.5747, 0, -0.0261, 0, 0.5741, 22.38, 0, -2.82)
+seed_value = 274
+
+[node name="Broadleaf275" parent="MovableProps/Trees" instance=ExtResource("broadleaf")]
+transform = Transform3D(0.4601, 0, 0.0473, 0, 0.4625, 0, -0.0473, 0, 0.4601, 38.15, 0, -9.86)
+seed_value = 275
+
+[node name="Broadleaf276" parent="MovableProps/Trees" instance=ExtResource("broadleaf")]
+transform = Transform3D(-0.7816, 0, -0.8013, 0, 1.1193, 0, 0.8013, 0, -0.7816, 36.93, 0, 0.88)
+seed_value = 276
+
+[node name="Broadleaf277" parent="MovableProps/Trees" instance=ExtResource("broadleaf")]
+transform = Transform3D(0.0858, 0, -0.3780, 0, 0.3877, 0, 0.3780, 0, 0.0858, 25.52, 0, -10.30)
+seed_value = 277
+
+[node name="Pine278" parent="MovableProps/Trees" instance=ExtResource("pine")]
+transform = Transform3D(-0.2402, 0, 0.3221, 0, 0.4018, 0, -0.3221, 0, -0.2402, 42.87, 0, -7.49)
+seed_value = 278
+
+[node name="Broadleaf279" parent="MovableProps/Trees" instance=ExtResource("broadleaf")]
+transform = Transform3D(0.5364, 0, 0.0935, 0, 0.5445, 0, -0.0935, 0, 0.5364, 26.48, 0, 13.15)
+seed_value = 279
+
+[node name="Broadleaf280" parent="MovableProps/Trees" instance=ExtResource("broadleaf")]
+transform = Transform3D(0.0836, 0, -0.4098, 0, 0.4183, 0, 0.4098, 0, 0.0836, 41.51, 0, -5.19)
+seed_value = 280
+
+[node name="Pine281" parent="MovableProps/Trees" instance=ExtResource("pine")]
+transform = Transform3D(-0.0706, 0, 0.3890, 0, 0.3953, 0, -0.3890, 0, -0.0706, 39.45, 0, -6.97)
+seed_value = 281
+
+[node name="Broadleaf282" parent="MovableProps/Trees" instance=ExtResource("broadleaf")]
+transform = Transform3D(-0.2072, 0, 0.3467, 0, 0.4039, 0, -0.3467, 0, -0.2072, 34.34, 0, 5.76)
+seed_value = 282
+
+[node name="Pine283" parent="MovableProps/Trees" instance=ExtResource("pine")]
+transform = Transform3D(0.3577, 0, 0.3643, 0, 0.5106, 0, -0.3643, 0, 0.3577, 34.67, 0, -14.06)
+seed_value = 283
+
+[node name="Broadleaf284" parent="MovableProps/Trees" instance=ExtResource("broadleaf")]
+transform = Transform3D(-0.2856, 0, -0.3937, 0, 0.4864, 0, 0.3937, 0, -0.2856, 34.29, 0, -1.37)
+seed_value = 284
+
+[node name="Broadleaf285" parent="MovableProps/Trees" instance=ExtResource("broadleaf")]
+transform = Transform3D(-0.3986, 0, 0.1340, 0, 0.4205, 0, -0.1340, 0, -0.3986, 33.89, 0, -10.07)
+seed_value = 285
+
+[node name="Broadleaf286" parent="MovableProps/Trees" instance=ExtResource("broadleaf")]
+transform = Transform3D(-0.7840, 0, -0.8131, 0, 1.1295, 0, 0.8131, 0, -0.7840, -24.70, 0, 25.79)
+seed_value = 286
+
+[node name="Pine287" parent="MovableProps/Trees" instance=ExtResource("pine")]
+transform = Transform3D(-0.4216, 0, -1.0442, 0, 1.1261, 0, 1.0442, 0, -0.4216, -34.55, 0, 17.26)
+seed_value = 287
+
+[node name="Broadleaf288" parent="MovableProps/Trees" instance=ExtResource("broadleaf")]
+transform = Transform3D(0.1756, 0, 0.5285, 0, 0.5569, 0, -0.5285, 0, 0.1756, -27.53, 0, 17.59)
+seed_value = 288
+
+[node name="Broadleaf289" parent="MovableProps/Trees" instance=ExtResource("broadleaf")]
+transform = Transform3D(-0.1527, 0, -0.4900, 0, 0.5132, 0, 0.4900, 0, -0.1527, -34.01, 0, 24.13)
+seed_value = 289
+
+[node name="Broadleaf290" parent="MovableProps/Trees" instance=ExtResource("broadleaf")]
+transform = Transform3D(0.1589, 0, -0.5293, 0, 0.5526, 0, 0.5293, 0, 0.1589, -25.54, 0, 9.00)
+seed_value = 290
+
+[node name="Broadleaf291" parent="MovableProps/Trees" instance=ExtResource("broadleaf")]
+transform = Transform3D(-0.5022, 0, 0.7836, 0, 0.9307, 0, -0.7836, 0, -0.5022, -38.42, 0, 8.54)
+seed_value = 291
+
+[node name="Broadleaf292" parent="MovableProps/Trees" instance=ExtResource("broadleaf")]
+transform = Transform3D(0.3016, 0, 0.4638, 0, 0.5532, 0, -0.4638, 0, 0.3016, -36.58, 0, 26.61)
+seed_value = 292
+
+[node name="Pine293" parent="MovableProps/Trees" instance=ExtResource("pine")]
+transform = Transform3D(-0.2306, 0, 0.3260, 0, 0.3993, 0, -0.3260, 0, -0.2306, -23.33, 0, 14.39)
+seed_value = 293
+
+[node name="Pine294" parent="MovableProps/Trees" instance=ExtResource("pine")]
+transform = Transform3D(0.4478, 0, -0.9326, 0, 1.0346, 0, 0.9326, 0, 0.4478, -30.44, 0, 13.11)
+seed_value = 294
+
+[node name="Pine295" parent="MovableProps/Trees" instance=ExtResource("pine")]
+transform = Transform3D(-0.1672, 0, 0.3892, 0, 0.4236, 0, -0.3892, 0, -0.1672, -35.84, 0, 3.42)
+seed_value = 295
+
+[node name="Broadleaf296" parent="MovableProps/Trees" instance=ExtResource("broadleaf")]
+transform = Transform3D(0.9393, 0, -0.2578, 0, 0.9740, 0, 0.2578, 0, 0.9393, -21.62, 0, 1.65)
+seed_value = 296
+
+[node name="Broadleaf297" parent="MovableProps/Trees" instance=ExtResource("broadleaf")]
+transform = Transform3D(0.7906, 0, 0.6465, 0, 1.0213, 0, -0.6465, 0, 0.7906, -26.05, 0, 2.37)
+seed_value = 297
+
+[node name="Pine298" parent="MovableProps/Trees" instance=ExtResource("pine")]
+transform = Transform3D(-0.3680, 0, 0.1375, 0, 0.3929, 0, -0.1375, 0, -0.3680, -30.25, 0, 6.54)
+seed_value = 298
+
+[node name="Pine299" parent="MovableProps/Trees" instance=ExtResource("pine")]
+transform = Transform3D(-1.0207, 0, -0.1403, 0, 1.0303, 0, 0.1403, 0, -1.0207, -37.49, 0, 13.84)
+seed_value = 299
+
+[node name="Pine300" parent="MovableProps/Trees" instance=ExtResource("pine")]
+transform = Transform3D(-0.3512, 0, 0.2321, 0, 0.4209, 0, -0.2321, 0, -0.3512, -26.13, 0, 6.18)
+seed_value = 300
+
+[node name="Pine301" parent="MovableProps/Trees" instance=ExtResource("pine")]
+transform = Transform3D(-0.2283, 0, 0.5123, 0, 0.5609, 0, -0.5123, 0, -0.2283, -22.95, 0, 20.24)
+seed_value = 301
+
+[node name="Broadleaf302" parent="MovableProps/Trees" instance=ExtResource("broadleaf")]
+transform = Transform3D(0.0347, 0, -0.4515, 0, 0.4528, 0, 0.4515, 0, 0.0347, -31.32, 0, 23.77)
+seed_value = 302
+
+[node name="Broadleaf303" parent="MovableProps/Trees" instance=ExtResource("broadleaf")]
+transform = Transform3D(0.2476, 0, -0.4143, 0, 0.4827, 0, 0.4143, 0, 0.2476, -34.94, 0, 10.73)
+seed_value = 303
+
+[node name="Pine304" parent="MovableProps/Trees" instance=ExtResource("pine")]
+transform = Transform3D(-0.3311, 0, -0.2486, 0, 0.4140, 0, 0.2486, 0, -0.3311, -28.79, 0, 21.32)
+seed_value = 304
+
+[node name="Broadleaf305" parent="MovableProps/Trees" instance=ExtResource("broadleaf")]
+transform = Transform3D(-0.2513, 0, 0.4199, 0, 0.4894, 0, -0.4199, 0, -0.2513, -27.63, 0, 26.37)
+seed_value = 305
+
+[node name="Broadleaf306" parent="MovableProps/Trees" instance=ExtResource("broadleaf")]
+transform = Transform3D(0.4103, 0, -0.3823, 0, 0.5608, 0, 0.3823, 0, 0.4103, -22.99, 0, 7.69)
+seed_value = 306
+
+[node name="Broadleaf307" parent="MovableProps/Trees" instance=ExtResource("broadleaf")]
+transform = Transform3D(-0.2721, 0, -0.2801, 0, 0.3905, 0, 0.2801, 0, -0.2721, -23.16, 0, 11.09)
+seed_value = 307
+
+[node name="Pine308" parent="MovableProps/Trees" instance=ExtResource("pine")]
+transform = Transform3D(0.4489, 0, -0.2095, 0, 0.4953, 0, 0.2095, 0, 0.4489, -38.25, 0, 21.90)
+seed_value = 308
+
+[node name="Broadleaf309" parent="MovableProps/Trees" instance=ExtResource("broadleaf")]
+transform = Transform3D(-0.1281, 0, -0.3727, 0, 0.3941, 0, 0.3727, 0, -0.1281, -27.45, 0, 14.47)
+seed_value = 309
+
+[node name="Broadleaf310" parent="MovableProps/Trees" instance=ExtResource("broadleaf")]
+transform = Transform3D(-0.5454, 0, -0.0513, 0, 0.5478, 0, 0.0513, 0, -0.5454, -29.93, 0, 1.88)
+seed_value = 310
+
+[node name="Pine311" parent="MovableProps/Trees" instance=ExtResource("pine")]
+transform = Transform3D(0.1454, 0, 0.5388, 0, 0.5580, 0, -0.5388, 0, 0.1454, -27.90, 0, 10.57)
+seed_value = 311
+
+[node name="Pine312" parent="MovableProps/Trees" instance=ExtResource("pine")]
+transform = Transform3D(-0.4838, 0, -0.0305, 0, 0.4848, 0, 0.0305, 0, -0.4838, -38.51, 0, 16.49)
+seed_value = 312
+
+[node name="Broadleaf313" parent="MovableProps/Trees" instance=ExtResource("broadleaf")]
+transform = Transform3D(-0.5430, 0, 0.1173, 0, 0.5555, 0, -0.1173, 0, -0.5430, -38.19, 0, 4.88)
+seed_value = 313
+
+[node name="Animals" type="Node3D" parent="."]
+script = ExtResource("animal_spawner_script")
+species = Array[PackedScene]([ExtResource("deer"), ExtResource("stag"), ExtResource("fox"), ExtResource("wolf")])
+counts = Array[int]([6, 2, 3, 3])
+radius = 70.0
+min_distance = 20.0
+
+[node name="Player" parent="." node_paths=PackedStringArray("camera") instance=ExtResource("player")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 2.5, 0.5, 7.5)
+camera = NodePath("../PlayerCamera")
+
+[node name="PlayerCamera" type="Camera3D" parent="." node_paths=PackedStringArray("target")]
+attributes = SubResource("camera_attributes")
+fov = 60.0
+far = 800.0
+script = ExtResource("follow_camera_script")
+target = NodePath("../Player")
+
+[node name="GameMode" type="Node" parent="." node_paths=PackedStringArray("orbit_camera", "object_mover", "player", "player_camera", "toggle_button", "controls_label", "status_label")]
+script = ExtResource("game_mode_script")
+orbit_camera = NodePath("../Camera")
+object_mover = NodePath("../ObjectMover")
+player = NodePath("../Player")
+player_camera = NodePath("../PlayerCamera")
+toggle_button = NodePath("../HUD/ModeButton")
+controls_label = NodePath("../HUD/Panel/VBox/Controls")
+status_label = NodePath("../HUD/Panel/VBox/Status")
+
+[node name="Camera" type="Camera3D" parent="."]
+current = true
+attributes = SubResource("camera_attributes")
+fov = 45.0
+far = 800.0
+script = ExtResource("camera_script")
+focus = Vector3(0, 0, 2)
+distance = 42.0
+
+[node name="ObjectMover" type="Node" parent="." node_paths=PackedStringArray("camera", "status_label")]
+script = ExtResource("mover_script")
+camera = NodePath("../Camera")
+status_label = NodePath("../HUD/Panel/VBox/Status")
+
+[node name="PostFX" type="CanvasLayer" parent="."]
+
+[node name="Vignette" type="ColorRect" parent="PostFX"]
+material = SubResource("vignette_mat")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="HUD" type="CanvasLayer" parent="."]
+layer = 2
+script = ExtResource("hud_script")
+
+[node name="Panel" type="PanelContainer" parent="HUD"]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_top = -24.0
+offset_bottom = -24.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("hud_panel")
+
+[node name="VBox" type="VBoxContainer" parent="HUD/Panel"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 4
+
+[node name="Status" type="Label" parent="HUD/Panel/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.82, 0.5, 1)
+theme_override_font_sizes/font_size = 15
+horizontal_alignment = 1
+
+[node name="Quality" type="Label" parent="HUD/Panel/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.7, 0.85, 1, 1)
+theme_override_font_sizes/font_size = 13
+horizontal_alignment = 1
+
+[node name="Controls" type="Label" parent="HUD/Panel/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.93, 0.9, 0.84, 1)
+theme_override_font_sizes/font_size = 15
+text = "MODE EDIT DESA  —  Klik & geser: pindahkan  |  R: putar objek  |  Klik kanan / Q E: putar kamera  |  T: atas  |  Scroll: zoom  |  WASD: geser  |  H: UI"
+horizontal_alignment = 1
+
+[node name="ModeButton" type="Button" parent="HUD"]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -210.0
+offset_top = 16.0
+offset_right = -16.0
+offset_bottom = 56.0
+grow_horizontal = 0
+focus_mode = 0
+theme_override_font_sizes/font_size = 16
+theme_override_styles/normal = SubResource("hud_panel")
+theme_override_styles/hover = SubResource("hud_panel")
+theme_override_styles/pressed = SubResource("hud_panel")
+text = "Mode Jalan  (Tab)"

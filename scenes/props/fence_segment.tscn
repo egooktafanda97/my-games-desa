@@ -1,0 +1,51 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://materials/pbr/timber.tres" id="wood"]
+
+[sub_resource type="BoxMesh" id="mesh_post"]
+material = ExtResource("wood")
+size = Vector3(0.14, 1.3, 0.14)
+
+[sub_resource type="BoxMesh" id="mesh_rail"]
+material = ExtResource("wood")
+size = Vector3(4.1, 0.09, 0.07)
+
+[sub_resource type="BoxShape3D" id="shape_fence"]
+size = Vector3(4.2, 1.3, 0.35)
+
+[node name="FenceSegment" type="Node3D" groups=["movable"]]
+
+[node name="Model" type="Node3D" parent="."]
+
+[node name="PostLeft" type="MeshInstance3D" parent="Model"]
+position = Vector3(-2, 0.55, 0)
+rotation = Vector3(0.03, 0, 0.02)
+mesh = SubResource("mesh_post")
+
+[node name="PostMid" type="MeshInstance3D" parent="Model"]
+position = Vector3(0, 0.55, 0)
+rotation = Vector3(-0.02, 0.3, -0.03)
+mesh = SubResource("mesh_post")
+
+[node name="PostRight" type="MeshInstance3D" parent="Model"]
+position = Vector3(2, 0.55, 0)
+rotation = Vector3(0, 0.15, 0.025)
+mesh = SubResource("mesh_post")
+
+[node name="RailLow" type="MeshInstance3D" parent="Model"]
+position = Vector3(0, 0.5, 0.08)
+rotation = Vector3(0, 0, 0.015)
+mesh = SubResource("mesh_rail")
+
+[node name="RailHigh" type="MeshInstance3D" parent="Model"]
+position = Vector3(0, 0.95, 0.08)
+rotation = Vector3(0, 0, -0.02)
+mesh = SubResource("mesh_rail")
+
+[node name="Body" type="StaticBody3D" parent="."]
+collision_layer = 2
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Body"]
+position = Vector3(0, 0.65, 0)
+shape = SubResource("shape_fence")

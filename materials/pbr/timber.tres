@@ -1,0 +1,19 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/textures/weathered_planks/weathered_planks_diff.jpg" id="diff"]
+[ext_resource type="Texture2D" path="res://assets/textures/weathered_planks/weathered_planks_nor_gl.jpg" id="nor"]
+[ext_resource type="Texture2D" path="res://assets/textures/weathered_planks/weathered_planks_rough.jpg" id="rough"]
+[ext_resource type="Texture2D" path="res://assets/textures/weathered_planks/weathered_planks_ao.jpg" id="ao"]
+
+[resource]
+albedo_color = Color(0.62, 0.55, 0.48, 1)
+albedo_texture = ExtResource("diff")
+roughness_texture = ExtResource("rough")
+normal_enabled = true
+normal_texture = ExtResource("nor")
+ao_enabled = true
+ao_texture = ExtResource("ao")
+uv1_scale = Vector3(0.8, 0.3, 0.8)
+uv1_triplanar = true
+uv1_triplanar_sharpness = 4.0
+texture_filter = 5

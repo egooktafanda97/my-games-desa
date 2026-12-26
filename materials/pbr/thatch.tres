@@ -1,0 +1,20 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/textures/thatch_roof_angled/thatch_roof_angled_diff.jpg" id="diff"]
+[ext_resource type="Texture2D" path="res://assets/textures/thatch_roof_angled/thatch_roof_angled_nor_gl.jpg" id="nor"]
+[ext_resource type="Texture2D" path="res://assets/textures/thatch_roof_angled/thatch_roof_angled_rough.jpg" id="rough"]
+[ext_resource type="Texture2D" path="res://assets/textures/thatch_roof_angled/thatch_roof_angled_ao.jpg" id="ao"]
+
+[resource]
+albedo_color = Color(1.12, 0.98, 0.76, 1)
+albedo_texture = ExtResource("diff")
+roughness_texture = ExtResource("rough")
+normal_enabled = true
+normal_scale = 2.0
+normal_texture = ExtResource("nor")
+ao_enabled = true
+ao_texture = ExtResource("ao")
+uv1_scale = Vector3(1.1, 0.9, 1.1)
+uv1_triplanar = true
+uv1_triplanar_sharpness = 4.0
+texture_filter = 5

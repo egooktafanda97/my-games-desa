@@ -1,0 +1,33 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/procedural_tree.gd" id="tree_script"]
+[ext_resource type="Material" path="res://materials/pbr/broadleaf_leaves_bark.tres" id="bark"]
+[ext_resource type="Material" path="res://materials/pbr/broadleaf_leaves.tres" id="foliage"]
+
+[sub_resource type="CylinderShape3D" id="s0"]
+height = 3.5
+radius = 0.5
+
+[sub_resource type="SphereShape3D" id="s1"]
+radius = 3.8
+
+[node name="Broadleaf" type="Node3D" groups=["movable"]]
+script = ExtResource("tree_script")
+kind = 1
+bark_material = ExtResource("bark")
+foliage_material = ExtResource("foliage")
+
+[node name="Model" type="Node3D" parent="."]
+
+[node name="Body" type="StaticBody3D" parent="."]
+collision_layer = 2
+collision_mask = 0
+
+[node name="Shape0" type="CollisionShape3D" parent="Body"]
+position = Vector3(0, 1.75, 0)
+shape = SubResource("s0")
+
+[node name="Shape1" type="CollisionShape3D" parent="Body"]
+position = Vector3(0, 6.5, 0)
+shape = SubResource("s1")
+

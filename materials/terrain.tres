@@ -1,0 +1,14 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/terrain.gdshader" id="1"]
+[ext_resource type="Texture2D" path="res://assets/textures/leafy_grass/leafy_grass_diff.jpg" id="grass_diff"]
+[ext_resource type="Texture2D" path="res://assets/textures/leafy_grass/leafy_grass_nor_gl.jpg" id="grass_nor"]
+[ext_resource type="Texture2D" path="res://assets/textures/muddy_tracks/muddy_tracks_diff.jpg" id="dirt_diff"]
+[ext_resource type="Texture2D" path="res://assets/textures/muddy_tracks/muddy_tracks_nor_gl.jpg" id="dirt_nor"]
+
+[resource]
+shader = ExtResource("1")
+shader_parameter/grass_albedo = ExtResource("grass_diff")
+shader_parameter/grass_normal = ExtResource("grass_nor")
+shader_parameter/dirt_albedo = ExtResource("dirt_diff")
+shader_parameter/dirt_normal = ExtResource("dirt_nor")

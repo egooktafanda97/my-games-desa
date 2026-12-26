@@ -1,0 +1,77 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/wooden_barrels_01/wooden_barrels_01.gltf" id="model"]
+
+[sub_resource type="BoxShape3D" id="shape"]
+size = Vector3(0.8, 0.95, 0.8)
+
+[node name="Barrel" type="Node3D" groups=["movable"]]
+
+[node name="Model" type="Node3D" parent="."]
+
+[node name="Mesh" parent="Model" instance=ExtResource("model")]
+position = Vector3(-1.4757, 0, 1.5609)
+
+[node name="Body" type="StaticBody3D" parent="."]
+collision_layer = 2
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Body"]
+position = Vector3(0, 0.47, 0)
+shape = SubResource("shape")
+
+[node name="wooden_barrels_01_barrel02" parent="Model/Mesh"]
+visible = false
+
+[node name="wooden_barrels_01_piece01" parent="Model/Mesh"]
+visible = false
+
+[node name="wooden_barrels_01_piece02" parent="Model/Mesh"]
+visible = false
+
+[node name="wooden_barrels_01_piece03" parent="Model/Mesh"]
+visible = false
+
+[node name="wooden_barrels_01_piece04" parent="Model/Mesh"]
+visible = false
+
+[node name="wooden_barrels_01_piece05" parent="Model/Mesh"]
+visible = false
+
+[node name="wooden_barrels_01_piece06" parent="Model/Mesh"]
+visible = false
+
+[node name="wooden_barrels_01_piece07" parent="Model/Mesh"]
+visible = false
+
+[node name="wooden_barrels_01_piece08" parent="Model/Mesh"]
+visible = false
+
+[node name="wooden_barrels_01_piece09" parent="Model/Mesh"]
+visible = false
+
+[node name="wooden_barrels_01_piece10" parent="Model/Mesh"]
+visible = false
+
+[node name="wooden_barrels_01_piece11" parent="Model/Mesh"]
+visible = false
+
+[node name="wooden_barrels_01_piece12" parent="Model/Mesh"]
+visible = false
+
+[node name="wooden_barrels_01_piece13" parent="Model/Mesh"]
+visible = false
+
+[node name="wooden_barrels_01_piece14" parent="Model/Mesh"]
+visible = false
+
+[node name="wooden_barrels_01_piece15" parent="Model/Mesh"]
+visible = false
+
+[node name="wooden_barrels_01_piece16" parent="Model/Mesh"]
+visible = false
+
+[node name="wooden_barrels_01_piece17" parent="Model/Mesh"]
+visible = false
+
+[editable path="Model/Mesh"]

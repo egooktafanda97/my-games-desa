@@ -1,0 +1,14 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/textures/tree_small_02/tree_small_02_bark_diff.jpg" id="diff"]
+[ext_resource type="Texture2D" path="res://assets/textures/tree_small_02/tree_small_02_bark_nor_gl.jpg" id="nor"]
+[ext_resource type="Texture2D" path="res://assets/textures/tree_small_02/tree_small_02_bark_rough.jpg" id="rough"]
+
+[resource]
+albedo_texture = ExtResource("diff")
+roughness_texture = ExtResource("rough")
+normal_enabled = true
+normal_texture = ExtResource("nor")
+uv1_scale = Vector3(1, 0.88, 1)
+uv1_offset = Vector3(0, 0.1, 0)
+texture_filter = 5

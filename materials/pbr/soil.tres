@@ -1,0 +1,15 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/textures/muddy_tracks/muddy_tracks_diff.jpg" id="diff"]
+[ext_resource type="Texture2D" path="res://assets/textures/muddy_tracks/muddy_tracks_nor_gl.jpg" id="nor"]
+[ext_resource type="Texture2D" path="res://assets/textures/muddy_tracks/muddy_tracks_rough.jpg" id="rough"]
+
+[resource]
+albedo_color = Color(1.25, 1.2, 1.25, 1)
+albedo_texture = ExtResource("diff")
+roughness_texture = ExtResource("rough")
+normal_enabled = true
+normal_texture = ExtResource("nor")
+uv1_scale = Vector3(0.5, 0.5, 0.5)
+uv1_triplanar = true
+texture_filter = 5

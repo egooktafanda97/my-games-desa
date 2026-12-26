@@ -1,0 +1,35 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/water.gdshader" id="shader"]
+
+[sub_resource type="FastNoiseLite" id="noise_a"]
+noise_type = 3
+frequency = 0.02
+fractal_octaves = 3
+
+[sub_resource type="NoiseTexture2D" id="normal_a"]
+width = 512
+height = 512
+seamless = true
+as_normal_map = true
+bump_strength = 6.0
+noise = SubResource("noise_a")
+
+[sub_resource type="FastNoiseLite" id="noise_b"]
+noise_type = 3
+seed = 7
+frequency = 0.035
+fractal_octaves = 2
+
+[sub_resource type="NoiseTexture2D" id="normal_b"]
+width = 512
+height = 512
+seamless = true
+as_normal_map = true
+bump_strength = 4.0
+noise = SubResource("noise_b")
+
+[resource]
+shader = ExtResource("shader")
+shader_parameter/normal_a = SubResource("normal_a")
+shader_parameter/normal_b = SubResource("normal_b")
